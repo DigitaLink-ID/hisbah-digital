@@ -8,7 +8,7 @@ const config: Config = {
         // palet DigitaLink
         brand: { DEFAULT: "#0111BC", dark: "#010A7A", soft: "#ECEFFF", pale: "#D4DAFF", mist: "#C9D0FF" },
         lime: { DEFAULT: "#37FF21", ink: "#04140A" },
-        ink: { DEFAULT: "#0B1240", body: "#3A4470", muted: "#5A638C", faint: "#8B93B8" },
+        ink: { DEFAULT: "#0B1240", body: "#3A4470", muted: "#5A638C", faint: "#676F96" },
         canvas: "#F3F5FB",
         line: { DEFAULT: "#EEF0F7", strong: "#D3D9EC" },
         ok: { DEFAULT: "#0D6B00", soft: "#E9FFE5" },

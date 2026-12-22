@@ -88,6 +88,19 @@ function Carton({ code, png, label }: { code: string; png?: string; label: strin
   );
 }
 
+const QR_OPTS = { errorCorrectionLevel: "M" as const, margin: 1, color: { dark: "#0B1240", light: "#FFFFFF" } };
+const qrUrl = (id: BatchId) => `${SITE_URL}/b/${id}/`;
+
+/** Unduh PNG 720px untuk dicetak; dibuat saat diklik supaya halaman tetap ringan. */
+async function downloadLarge(e: React.MouseEvent<HTMLAnchorElement>, id: BatchId) {
+  e.preventDefault();
+  const { default: QRCode } = await import("qrcode");
+  const a = document.createElement("a");
+  a.href = await QRCode.toDataURL(qrUrl(id), { ...QR_OPTS, width: 720 });
+  a.download = `qr-batch-${id}.png`;
+  a.click();
+}
+
 export default function QrView() {
   const [pngs, setPngs] = useState<Partial<Record<BatchId, string>>>({});
 
@@ -95,8 +108,9 @@ export default function QrView() {
     // qrcode dimuat terpisah supaya halaman tampil lebih dulu.
     import("qrcode").then(({ default: QRCode }) => Promise.all(
       ITEMS.map(async (it) => {
-        const png = await QRCode.toDataURL(`${SITE_URL}/b/${it.id}/`, {
-          errorCorrectionLevel: "M", width: 720, margin: 1, color: { dark: "#0B1240", light: "#FFFFFF" },
+        // Tampil 116px: cukup 232px (2x untuk layar retina). Versi 720px dibuat saat diunduh.
+        const png = await QRCode.toDataURL(qrUrl(it.id), {
+          ...QR_OPTS, width: 232,
         });
         return [it.id, png] as const;
       }),
@@ -132,7 +146,12 @@ export default function QrView() {
               </div>
               <Carton code={BATCHES[it.id].code} png={png} label={label} />
               {png && (
-                <a href={png} download={`qr-batch-${it.id}.png`} className="inline-flex items-center gap-1.5 text-sm font-bold">
+                <a
+                  href={png}
+                  download={`qr-batch-${it.id}.png`}
+                  onClick={(e) => downloadLarge(e, it.id)}
+                  className="inline-flex items-center gap-1.5 text-sm font-bold"
+                >
                   <IconDownload size={16} /> Unduh QR (PNG)
                 </a>
               )}
