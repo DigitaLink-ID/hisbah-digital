@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { @apply min-h-full; }
+body { @apply bg-canvas text-ink antialiased; font-size: 16px; }
+a { @apply text-brand; }
+a:hover { @apply text-brand-dark; }
+
+@keyframes flash-in {
+  0% { background-color: #e9ffe5; transform: translateY(-10px); opacity: 0; }
+  15% { opacity: 1; transform: none; }
+  100% { background-color: #ffffff; }
+}
+.flash-in { animation: flash-in 2s ease-out; }
+
+.card { @apply rounded-2xl bg-white shadow-soft; }
+.card-lift { @apply rounded-2xl bg-white shadow-lift; }
+.pill { @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold; }
